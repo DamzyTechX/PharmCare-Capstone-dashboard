@@ -2250,3 +2250,377 @@ html[data-theme="dark"] .page-placeholder p {
   .med-form-grid { grid-template-columns: 1fr; gap: 15px; }
   .med-form-footer { flex-wrap: wrap; }
 }
+
+
+/* =========================================
+   14. RESPONSIVE EXPERIENCE REFINEMENTS
+   Tablet, mobile and touch-screen support
+========================================= */
+
+/* Prevent wide content from forcing horizontal page scrolling. */
+html,
+body,
+#root,
+.app-layout,
+.main-area {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.main-area,
+.dashboard-content,
+.med-page,
+.settings-page {
+  min-width: 0;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+/* Medium screens: give the content more breathing room. */
+@media (min-width: 761px) and (max-width: 1100px) {
+  .sidebar {
+    width: 218px;
+    padding: 22px 13px;
+  }
+
+  .main-area {
+    min-width: 0;
+  }
+
+  .dashboard-content,
+  .med-page,
+  .settings-page {
+    padding-left: 22px;
+    padding-right: 22px;
+  }
+
+  .stats-grid {
+    gap: 14px;
+  }
+
+  .dashboard-grid {
+    gap: 16px;
+  }
+}
+
+/* Phones and small tablets: use a bottom navigation bar instead
+   of squeezing the desktop sidebar into a narrow column. */
+@media (max-width: 760px) {
+  .app-layout {
+    display: block;
+    min-height: 100vh;
+  }
+
+  .sidebar {
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    top: auto;
+    width: 100%;
+    height: 76px;
+    min-height: 0;
+    padding: 7px 8px max(7px, env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    white-space: nowrap;
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 -8px 24px rgba(15, 55, 39, 0.16);
+    scrollbar-width: none;
+  }
+
+  .sidebar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .sidebar-logo,
+  .pharmacy-profile,
+  .sidebar-label {
+    display: none !important;
+  }
+
+  .sidebar-nav {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: row;
+    align-items: center;
+    gap: 5px;
+    margin: 0;
+  }
+
+  .sidebar-bottom {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 5px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .nav-item {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    width: 68px;
+    min-width: 68px;
+    min-height: 59px;
+    padding: 6px 4px;
+    border-radius: 11px;
+    font-size: 9px;
+    line-height: 1.15;
+    text-align: center;
+  }
+
+  .nav-item span {
+    display: block !important;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .nav-item svg {
+    width: 19px;
+    height: 19px;
+    flex: 0 0 auto;
+  }
+
+  .nav-item:hover {
+    transform: none;
+  }
+
+  .main-area {
+    width: 100%;
+    min-height: 100vh;
+    padding-bottom: calc(86px + env(safe-area-inset-bottom));
+  }
+
+  .topbar {
+    position: relative;
+    min-height: 64px;
+    padding: 13px 16px;
+    gap: 12px;
+  }
+
+  .dashboard-content {
+    padding: 22px 16px 28px;
+  }
+
+  .welcome-section {
+    gap: 16px;
+  }
+
+  .welcome-section > div {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .welcome-section .primary-button {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .connection-banner {
+    gap: 12px;
+    padding: 14px;
+  }
+
+  .connection-banner > div:last-child {
+    min-width: 0;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .stat-card {
+    min-width: 0;
+    padding: 15px;
+  }
+
+  .stat-card-top {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .dashboard-grid,
+  .dashboard-side-column {
+    grid-template-columns: minmax(0, 1fr);
+    min-width: 0;
+  }
+
+  .panel {
+    min-width: 0;
+  }
+
+  .panel-heading {
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .med-page {
+    padding: 24px 16px 32px;
+  }
+
+  .med-page-heading {
+    gap: 14px;
+  }
+
+  .med-page-heading > * {
+    min-width: 0;
+  }
+
+  .settings-page {
+    padding: 22px 16px 30px;
+  }
+}
+
+/* Small phones: stack dense controls and keep actions easy to tap. */
+@media (max-width: 480px) {
+  .topbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .topbar-actions {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .stat-card {
+    padding: 12px;
+  }
+
+  .stat-card p {
+    font-size: 11px;
+  }
+
+  .stat-card h2 {
+    font-size: 23px;
+  }
+
+  .stat-card > span {
+    font-size: 10px;
+  }
+
+  .med-page-heading h1,
+  .welcome-section h1 {
+    font-size: clamp(21px, 6vw, 27px);
+    line-height: 1.2;
+  }
+
+  .med-overview-strip {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .med-overview-strip > * {
+    min-width: 0;
+  }
+
+  .med-toolbar,
+  .med-filter-row,
+  .med-form-actions,
+  .med-page-actions {
+    flex-wrap: wrap;
+  }
+
+  .med-toolbar > *,
+  .med-filter-row > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .med-toolbar input,
+  .med-toolbar select,
+  .med-filter-row input,
+  .med-filter-row select {
+    width: 100%;
+  }
+
+  .med-table-wrap,
+  .table-wrap,
+  .inventory-table-wrap {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  table {
+    min-width: 620px;
+  }
+
+  .med-form-grid,
+  .med-form-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .med-form-field,
+  .med-form-field.full {
+    grid-column: 1 / -1;
+  }
+
+  .med-form-actions > button,
+  .med-page-actions > button {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+
+  .panel {
+    padding: 14px;
+  }
+
+  .sidebar {
+    gap: 4px;
+    padding-left: 5px;
+    padding-right: 5px;
+  }
+
+  .sidebar-nav,
+  .sidebar-bottom {
+    gap: 3px;
+  }
+
+  .nav-item {
+    width: 64px;
+    min-width: 64px;
+    font-size: 8px;
+  }
+}
+
+/* Respect the user's motion preferences and improve keyboard access. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (hover: none) {
+  .nav-item:hover {
+    transform: none;
+  }
+}
