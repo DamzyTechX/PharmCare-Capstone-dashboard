@@ -3,6 +3,7 @@ import Sidebar from './components/Sidebar'
 import Dashboard from './pages/Dashboard'
 import Settings from './pages/settings'
 import MedicinePages from './pages/MedicinePages'
+import { OrdersPage, HelpSupportPage } from './pages/OperationsPages'
 import './index.css'
 
 const STORAGE_KEY = 'pharmcare-medicines'
@@ -93,7 +94,9 @@ function App() {
           />
         )}
         {activePage === 'Settings' && <Settings />}
-        {!['Overview', 'Medicine Inventory', 'Add Medicine', 'Price Management', 'Settings'].includes(activePage) && (
+        {activePage === 'Orders' && <OrdersPage />}
+        {activePage === 'Help & Support' && <HelpSupportPage />}
+        {!['Overview', 'Medicine Inventory', 'Add Medicine', 'Price Management', 'Settings', 'Orders', 'Help & Support'].includes(activePage) && (
           <div className="page-placeholder">
             <h2>{activePage}</h2>
             <p>This section will be connected as its functionality is developed.</p>
